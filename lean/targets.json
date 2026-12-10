@@ -24,6 +24,30 @@
           "value": "若牛顿多面体是单轨道多面体，就可从一个占优指数向量恢复整个多面体。这是论文式 (26) 中占优顶点相减的几何前提。"
         }
       },
+      "review": {
+        "boundary_cases": "Order one and rank one are included. Weak dominance allows zeros and repeated coordinates. A vanishing specialization still has its quotient, while the geometry is asserted for nonzero specializations.",
+        "correspondence": {
+          "conclusion": "Every such input has its defined Laurent quotient. Whenever that quotient is nonzero its Newton polytope is asserted to be the convex hull of one full signed-permutation orbit of a dominant integral vector.",
+          "correspondence": "The Laurent alphabet has distinct entries, so the Vandermonde denominator is nonzero. The Schur identity supplies the Laurent quotient and cancellation in the integral domain makes it unique. The orbit equation thus concerns the same specialization as the paper.",
+          "definitions": "The finite index sum and source order encode the full root orbit and reciprocal pairs. The specialized bialternant uses complex Laurent coefficients, and both hulls are taken in real exponent space.",
+          "hypotheses": "The quantifiers retain every positive integral t and r, every strictly decreasing integral beta with last entry zero and the nonzero hypothesis on the specialization for the geometric conclusion.",
+          "reviewer": "site-review-fwrMkedYd_oSRvWbBAtcf2wkCeXbySQVRN8PfPU7ou4",
+          "scope": "The source question is Carles Marín’s Conjecture 8.1 in both parities, in its stated geometric form. The fixed later refutation and the separate extremal-primitivity question have distinct source coordinates.",
+          "source_statement": "Equation (1) in §1.1, pp. 1–2 defines the specialization. Conjecture 8.1 on p. 49 explicitly gives the equivalent Newton-polytope formulation, and the p. 51 table records its status in v2."
+        },
+        "dependencies": "The frozen target imports Mathlib for complex exponentiation, Laurent monoid algebra, determinants and convex hulls. The candidate disproof cites TrureTuring at its fixed commit.",
+        "domains": "The parameters are natural numbers at least one, beta and mu are integral functions on the corresponding finite positions, coefficients are complex and convexity is over the reals.",
+        "evidence": {
+          "audit_sha256": "7cec087a02d72ea320978887f35435ceea879883830425e47a9ffcabaa6c96f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd237eff8087e24bf471d79948ccd3cdafba42b88b47c31a6e0bc0ef789c4bc1"
+        },
+        "nonvacuity": "The staircase input gives the specialization one. The fixed counterexample has positive parameters, normalized beta, a nonzero denominator and a nonzero quotient.",
+        "preparer": "site-publication-c5132f7723384c9478abfa40f7236958d14c1ba8",
+        "reviewer": "site-review-fwrMkedYd_oSRvWbBAtcf2wkCeXbySQVRN8PfPU7ou4",
+        "source_sha256": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a",
+        "target_digest": "6f35bf79466acd85b6c8b3a36ef48c45c4484cd371ca0174416578e1e70e64a1"
+      },
       "source": {
         "authors": [
           "Carles Marín"
@@ -34,7 +58,7 @@
         "revision": "c5132f7723384c9478abfa40f7236958d14c1ba8",
         "sha256": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6f35bf79466acd85b6c8b3a36ef48c45c4484cd371ca0174416578e1e70e64a1"
     }
   }
