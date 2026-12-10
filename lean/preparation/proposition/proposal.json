@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $t,r\\ge 1$, put $N=t+2r$ and $\\zeta=\\exp(2\\pi i/t)$. Take any strictly decreasing integer vector $\\beta=(\\beta_1,\\ldots,\\beta_N)$ with $\\beta_N=0$, and put $\\delta=(N-1,\\ldots,0)$. For independent Laurent variables $z_1,\\ldots,z_r$, set",
+      "id": "parameters-and-normalization",
+      "lean_fragment": "def MarinConjecture81.N (t r : ℕ) : ℕ := t + 2 * r\n\ndef MarinConjecture81.sourceIndex {t r : ℕ} : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℕ\n  | .inl a => a.val\n  | .inr (.inl k) => t + 2 * k.val\n  | .inr (.inr k) => t + 2 * k.val + 1\n\ndef MarinConjecture81.delta (t r : ℕ) (j : (Fin t ⊕ (Fin r ⊕ Fin r))) : ℤ :=\n  (MarinConjecture81.N t r : ℤ) - 1 - (MarinConjecture81.sourceIndex j : ℤ)\n\ndef MarinConjecture81.NormalizedBeta (t r : ℕ) (beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ) : Prop :=\n  (∀ i j : (Fin t ⊕ (Fin r ⊕ Fin r)), MarinConjecture81.sourceIndex i < MarinConjecture81.sourceIndex j → beta j < beta i) ∧\n  (∀ j : (Fin t ⊕ (Fin r ⊕ Fin r)), MarinConjecture81.sourceIndex j + 1 = MarinConjecture81.N t r → beta j = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x=(1,\\zeta,\\ldots,\\zeta^{t-1},z_1,z_1^{-1},\\ldots,z_r,z_r^{-1}),\\qquad\n\\Phi_{t,r}(\\beta)=\n\\frac{\\det(x_i^{\\beta_j})_{i,j=1}^N}{\\det(x_i^{\\delta_j})_{i,j=1}^N}.\n$$\nThe denominator is nonzero in the Laurent polynomial ring over $\\mathbb{C}$, and the quotient belongs to that ring. It is the Schur polynomial $s_{\\beta-\\delta}$ evaluated at $x$.",
+      "id": "alternant-and-laurent-quotient",
+      "lean_fragment": "noncomputable def MarinConjecture81.alphabetPower (t r : ℕ) (b : ℤ) :\n    (Fin t ⊕ (Fin r ⊕ Fin r)) → AddMonoidAlgebra ℂ (Fin r → ℤ)\n  | .inl a =>\n    AddMonoidAlgebra.single 0 (Complex.exp (((2 * Real.pi / (t : ℝ)) : ℂ) * Complex.I) ^ ((a.val : ℤ) * b))\n  | .inr (.inl k) => AddMonoidAlgebra.single (Pi.single k b) 1\n  | .inr (.inr k) => AddMonoidAlgebra.single (Pi.single k (-b)) 1\n\nnoncomputable def MarinConjecture81.numerator (t r : ℕ) (beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ) :\n    AddMonoidAlgebra ℂ (Fin r → ℤ) :=\n  Matrix.det (fun i j : (Fin t ⊕ (Fin r ⊕ Fin r)) => MarinConjecture81.alphabetPower t r (beta j) i)\n\nnoncomputable def MarinConjecture81.denominator (t r : ℕ) : AddMonoidAlgebra ℂ (Fin r → ℤ) :=\n  Matrix.det (fun i j : (Fin t ⊕ (Fin r ⊕ Fin r)) => MarinConjecture81.alphabetPower t r (MarinConjecture81.delta t r j) i)\n\n/-- The nonzero-denominator alternant quotient in the Laurent polynomial ring. -/\nnoncomputable def MarinConjecture81.IsPhi (t r : ℕ) (beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ)\n    (f : AddMonoidAlgebra ℂ (Fin r → ℤ)) : Prop :=\n  MarinConjecture81.denominator t r ≠ 0 ∧ f * MarinConjecture81.denominator t r = MarinConjecture81.numerator t r beta",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonzero $\\Phi_{t,r}(\\beta)$, let $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ be the convex hull in $\\mathbb{R}^r$ of the integer exponent vectors of its Laurent monomials with nonzero coefficient. Let $W(C_r)$ act by all coordinate permutations and independent coordinate sign changes. The conjecture asserts that whenever $\\Phi_{t,r}(\\beta)\\ne 0$, there exists $\\mu\\in\\mathbb{Z}^r$ with $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$ such that",
+      "id": "newton-support",
+      "lean_fragment": "noncomputable def MarinConjecture81.newtonPolytope {r : ℕ} (f : AddMonoidAlgebra ℂ (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  convexHull ℝ ((fun a : (Fin r → ℤ) => fun k => (a k : ℝ)) ''\n    (f.coeff.support : Set ((Fin r → ℤ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonzero $\\Phi_{t,r}(\\beta)$, let $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ be the convex hull in $\\mathbb{R}^r$ of the integer exponent vectors of its Laurent monomials with nonzero coefficient. Let $W(C_r)$ act by all coordinate permutations and independent coordinate sign changes. The conjecture asserts that whenever $\\Phi_{t,r}(\\beta)\\ne 0$, there exists $\\mu\\in\\mathbb{Z}^r$ with $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$ such that\n$$\n\\operatorname{Newt}(\\Phi_{t,r}(\\beta))=\\operatorname{conv}\\bigl(W(C_r)\\mu\\bigr).",
+      "id": "signed-orbit-and-chamber",
+      "lean_fragment": "def MarinConjecture81.signedOrbit {r : ℕ} (mu : (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  {x | ∃ (sigma : Equiv.Perm (Fin r)) (epsilon : Fin r → ℤ),\n    (∀ k : Fin r, epsilon k = 1 ∨ epsilon k = -1) ∧\n    ∀ k : Fin r, x k = (epsilon k : ℝ) * (mu (sigma k) : ℝ)}\n\ndef MarinConjecture81.orbitPolytope {r : ℕ} (mu : (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  convexHull ℝ (MarinConjecture81.signedOrbit mu)\n\ndef MarinConjecture81.Dominant {r : ℕ} (mu : (Fin r → ℤ)) : Prop :=\n  (∀ k : Fin r, 0 ≤ mu k) ∧ Antitone mu",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For nonzero $\\Phi_{t,r}(\\beta)$, let $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ be the convex hull in $\\mathbb{R}^r$ of the integer exponent vectors of its Laurent monomials with nonzero coefficient. Let $W(C_r)$ act by all coordinate permutations and independent coordinate sign changes. The conjecture asserts that whenever $\\Phi_{t,r}(\\beta)\\ne 0$, there exists $\\mu\\in\\mathbb{Z}^r$ with $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$ such that\n$$\n\\operatorname{Newt}(\\Phi_{t,r}(\\beta))=\\operatorname{conv}\\bigl(W(C_r)\\mu\\bigr).\n$$\nThis is the paper’s Newton-polytope formulation of the unique maximal weight in the folded coefficient support for Weyl majorization, where $\\nu\\preceq\\nu'$ means $\\nu\\in\\operatorname{conv}(W(C_r)\\nu')$.",
+      "id": "universal-single-orbit-assertion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (t r : ℕ), 1 ≤ t → 1 ≤ r →\n    ∀ beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ, MarinConjecture81.NormalizedBeta t r beta →\n      (∃ f : AddMonoidAlgebra ℂ (Fin r → ℤ), MarinConjecture81.IsPhi t r beta f) ∧\n      (∀ f : AddMonoidAlgebra ℂ (Fin r → ℤ), MarinConjecture81.IsPhi t r beta f → f ≠ 0 →\n        ∃ mu : (Fin r → ℤ), MarinConjecture81.Dominant mu ∧\n          MarinConjecture81.newtonPolytope f = MarinConjecture81.orbitPolytope mu)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "This is the paper’s Newton-polytope formulation of the unique maximal weight in the folded coefficient support for Weyl majorization, where $\\nu\\preceq\\nu'$ means $\\nu\\in\\operatorname{conv}(W(C_r)\\nu')$.",
+      "id": "weyl-majorization",
+      "lean_fragment": "def MarinConjecture81.orbitPolytope {r : ℕ} (mu : (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  convexHull ℝ (MarinConjecture81.signedOrbit mu)\n\ndef MarinConjecture81.Dominant {r : ℕ} (mu : (Fin r → ℤ)) : Prop :=\n  (∀ k : Fin r, 0 ≤ mu k) ∧ Antitone mu\n\n/-- Conjecture 8.1 in its explicitly stated equivalent Newton-polytope form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (t r : ℕ), 1 ≤ t → 1 ≤ r →\n    ∀ beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ, MarinConjecture81.NormalizedBeta t r beta →\n      (∃ f : AddMonoidAlgebra ℂ (Fin r → ℤ), MarinConjecture81.IsPhi t r beta f) ∧\n      (∀ f : AddMonoidAlgebra ℂ (Fin r → ℤ), MarinConjecture81.IsPhi t r beta f → f ≠ 0 →\n        ∃ mu : (Fin r → ℤ), MarinConjecture81.Dominant mu ∧\n          MarinConjecture81.newtonPolytope f = MarinConjecture81.orbitPolytope mu)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c5132f7723384c9478abfa40f7236958d14c1ba8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the alternant quotient and the equality of its real Newton polytope with a full signed orbit hull. The cited Lean declaration refutes that equality on a nonzero instance.",
+      "credit": "Carles Marín posed Conjecture 8.1 in arXiv:2608.18302v2. The TrureTuring team supplied the fixed Lean refutation at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "A single signed orbit would let one recover the entire Newton polytope from a dominant exponent. Marín uses this condition in the dominant-vertex subtraction of equation (26).",
+      "statement": "For every pair of integers $t,r\\ge 1$, put $N=t+2r$ and $\\zeta=\\exp(2\\pi i/t)$. Take any strictly decreasing integer vector $\\beta=(\\beta_1,\\ldots,\\beta_N)$ with $\\beta_N=0$, and put $\\delta=(N-1,\\ldots,0)$. For independent Laurent variables $z_1,\\ldots,z_r$, set\n$$\nx=(1,\\zeta,\\ldots,\\zeta^{t-1},z_1,z_1^{-1},\\ldots,z_r,z_r^{-1}),\\qquad\n\\Phi_{t,r}(\\beta)=\n\\frac{\\det(x_i^{\\beta_j})_{i,j=1}^N}{\\det(x_i^{\\delta_j})_{i,j=1}^N}.\n$$\nThe denominator is nonzero in the Laurent polynomial ring over $\\mathbb{C}$, and the quotient belongs to that ring. It is the Schur polynomial $s_{\\beta-\\delta}$ evaluated at $x$.\n\nFor nonzero $\\Phi_{t,r}(\\beta)$, let $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ be the convex hull in $\\mathbb{R}^r$ of the integer exponent vectors of its Laurent monomials with nonzero coefficient. Let $W(C_r)$ act by all coordinate permutations and independent coordinate sign changes. The conjecture asserts that whenever $\\Phi_{t,r}(\\beta)\\ne 0$, there exists $\\mu\\in\\mathbb{Z}^r$ with $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$ such that\n$$\n\\operatorname{Newt}(\\Phi_{t,r}(\\beta))=\\operatorname{conv}\\bigl(W(C_r)\\mu\\bigr).\n$$\nThis is the paper’s Newton-polytope formulation of the unique maximal weight in the folded coefficient support for Weyl majorization, where $\\nu\\preceq\\nu'$ means $\\nu\\in\\operatorname{conv}(W(C_r)\\nu')$.",
+      "title": "Marín’s Conjecture 8.1 on single-orbit Newton polytopes of twisted Schur polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题给出行列式商，并将其牛顿多面体等于一个完整带符号置换轨道的实凸包写成全称命题。引用的 Lean 声明用一个非零特化实例否证该命题。",
+      "credit": "Carles Marín 在 arXiv:2608.18302v2 中提出猜想 8.1。TrureTuring 团队在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 给出 Lean 否证。",
+      "motivation": "若牛顿多面体由单个带符号置换轨道生成，就能由一个占优指数恢复整个多面体。论文式 (26) 的占优顶点相减依赖这一条件。",
+      "statement": "对任意正整数 $t,r$，令 $N=t+2r$ 和 $\\zeta=\\exp(2\\pi i/t)$。任取严格递减的整数向量 $\\beta=(\\beta_1,\\ldots,\\beta_N)$，满足 $\\beta_N=0$，并令 $\\delta=(N-1,\\ldots,0)$。对独立的 Laurent 变量 $z_1,\\ldots,z_r$，置\n$$\nx=(1,\\zeta,\\ldots,\\zeta^{t-1},z_1,z_1^{-1},\\ldots,z_r,z_r^{-1}),\\qquad\n\\Phi_{t,r}(\\beta)=\n\\frac{\\det(x_i^{\\beta_j})_{i,j=1}^N}{\\det(x_i^{\\delta_j})_{i,j=1}^N}.\n$$\n分母在复系数 Laurent 多项式环中非零，商属于该环，等于舒尔多项式 $s_{\\beta-\\delta}$ 在 $x$ 处的特化。\n\n当 $\\Phi_{t,r}(\\beta)$ 非零时，其牛顿多面体 $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ 是系数非零的 Laurent 单项式的整数指数向量在 $\\mathbb{R}^r$ 中的凸包。令 $W(C_r)$ 通过任意坐标置换及各坐标独立变号作用。猜想断言，只要 $\\Phi_{t,r}(\\beta)\\ne 0$，就存在 $\\mu\\in\\mathbb{Z}^r$，满足 $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$，使得\n$$\n\\operatorname{Newt}(\\Phi_{t,r}(\\beta))=\\operatorname{conv}\\bigl(W(C_r)\\mu\\bigr).\n$$\n这是论文所给的牛顿多面体表述。原文的等价说法是，按 Weyl 优序，折叠后的系数支撑有唯一极大权重，其中 $\\nu\\preceq\\nu'$ 意味着 $\\nu\\in\\operatorname{conv}(W(C_r)\\nu')$。",
+      "title": "马林猜想 8.1：扭曲舒尔多项式的牛顿多面体是单轨道多面体"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073334-9111-MarinConjecture81TwistedSchurNewtonPolytope",
+  "review_scope": {
+    "boundary_cases": "Order one and rank one are included. Weak dominance allows zeros and repeated coordinates. A vanishing specialization still has its quotient, while the geometry is asserted for nonzero specializations.",
+    "correspondence": {
+      "conclusion": "Every such input has its defined Laurent quotient. Whenever that quotient is nonzero its Newton polytope is asserted to be the convex hull of one full signed-permutation orbit of a dominant integral vector.",
+      "correspondence": "The Laurent alphabet has distinct entries, so the Vandermonde denominator is nonzero. The Schur identity supplies the Laurent quotient and cancellation in the integral domain makes it unique. The orbit equation thus concerns the same specialization as the paper.",
+      "definitions": "The finite index sum and source order encode the full root orbit and reciprocal pairs. The specialized bialternant uses complex Laurent coefficients, and both hulls are taken in real exponent space.",
+      "hypotheses": "The quantifiers retain every positive integral t and r, every strictly decreasing integral beta with last entry zero and the nonzero hypothesis on the specialization for the geometric conclusion.",
+      "reviewer": "site-review-fwrMkedYd_oSRvWbBAtcf2wkCeXbySQVRN8PfPU7ou4",
+      "scope": "The source question is Carles Marín’s Conjecture 8.1 in both parities, in its stated geometric form. The fixed later refutation and the separate extremal-primitivity question have distinct source coordinates.",
+      "source_statement": "Equation (1) in §1.1, pp. 1–2 defines the specialization. Conjecture 8.1 on p. 49 explicitly gives the equivalent Newton-polytope formulation, and the p. 51 table records its status in v2."
+    },
+    "dependencies": "The frozen target imports Mathlib for complex exponentiation, Laurent monoid algebra, determinants and convex hulls. The candidate disproof cites TrureTuring at its fixed commit.",
+    "domains": "The parameters are natural numbers at least one, beta and mu are integral functions on the corresponding finite positions, coefficients are complex and convexity is over the reals.",
+    "nonvacuity": "The staircase input gives the specialization one. The fixed counterexample has positive parameters, normalized beta, a nonzero denominator and a nonzero quotient.",
+    "preparer": "site-publication-c5132f7723384c9478abfa40f7236958d14c1ba8",
+    "reviewer": "site-review-fwrMkedYd_oSRvWbBAtcf2wkCeXbySQVRN8PfPU7ou4",
+    "source_sha256": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a",
+    "target_digest": "6f35bf79466acd85b6c8b3a36ef48c45c4484cd371ca0174416578e1e70e64a1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Carles Marín"
+    ],
+    "locator": "§1.1, pp. 1–2, equation (1) defines the specialization. §8, p. 49, Conjecture 8.1, “a single orbit polytope.”",
+    "path": "README.md",
+    "prior_credit": "Carles Marín posed Conjecture 8.1. The TrureTuring team refuted its universal Newton-polytope assertion in D5.S3.Geometry.NewtonPolytopes.TwistedSchurSingleOrbitRefutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The fixed declaration uses the nonzero Laurent quotient at $(t,r)=(3,2)$ and $\\beta=(10,9,5,4,2,1,0)$.",
+    "revision": "c5132f7723384c9478abfa40f7236958d14c1ba8",
+    "sha256": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a"
+  },
+  "source_digest": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a",
+  "sources": {
+    "README.md": {
+      "sha256": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef MarinConjecture81.N (t r : ℕ) : ℕ := t + 2 * r\n\ndef MarinConjecture81.sourceIndex {t r : ℕ} : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℕ\n  | .inl a => a.val\n  | .inr (.inl k) => t + 2 * k.val\n  | .inr (.inr k) => t + 2 * k.val + 1\n\ndef MarinConjecture81.delta (t r : ℕ) (j : (Fin t ⊕ (Fin r ⊕ Fin r))) : ℤ :=\n  (MarinConjecture81.N t r : ℤ) - 1 - (MarinConjecture81.sourceIndex j : ℤ)\n\ndef MarinConjecture81.NormalizedBeta (t r : ℕ) (beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ) : Prop :=\n  (∀ i j : (Fin t ⊕ (Fin r ⊕ Fin r)), MarinConjecture81.sourceIndex i < MarinConjecture81.sourceIndex j → beta j < beta i) ∧\n  (∀ j : (Fin t ⊕ (Fin r ⊕ Fin r)), MarinConjecture81.sourceIndex j + 1 = MarinConjecture81.N t r → beta j = 0)\n\n/-- The powers x_i^b, with reciprocal variables represented by negative exponents. -/\nnoncomputable def MarinConjecture81.alphabetPower (t r : ℕ) (b : ℤ) :\n    (Fin t ⊕ (Fin r ⊕ Fin r)) → AddMonoidAlgebra ℂ (Fin r → ℤ)\n  | .inl a =>\n    AddMonoidAlgebra.single 0 (Complex.exp (((2 * Real.pi / (t : ℝ)) : ℂ) * Complex.I) ^ ((a.val : ℤ) * b))\n  | .inr (.inl k) => AddMonoidAlgebra.single (Pi.single k b) 1\n  | .inr (.inr k) => AddMonoidAlgebra.single (Pi.single k (-b)) 1\n\nnoncomputable def MarinConjecture81.numerator (t r : ℕ) (beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ) :\n    AddMonoidAlgebra ℂ (Fin r → ℤ) :=\n  Matrix.det (fun i j : (Fin t ⊕ (Fin r ⊕ Fin r)) => MarinConjecture81.alphabetPower t r (beta j) i)\n\nnoncomputable def MarinConjecture81.denominator (t r : ℕ) : AddMonoidAlgebra ℂ (Fin r → ℤ) :=\n  Matrix.det (fun i j : (Fin t ⊕ (Fin r ⊕ Fin r)) => MarinConjecture81.alphabetPower t r (MarinConjecture81.delta t r j) i)\n\n/-- The nonzero-denominator alternant quotient in the Laurent polynomial ring. -/\nnoncomputable def MarinConjecture81.IsPhi (t r : ℕ) (beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ)\n    (f : AddMonoidAlgebra ℂ (Fin r → ℤ)) : Prop :=\n  MarinConjecture81.denominator t r ≠ 0 ∧ f * MarinConjecture81.denominator t r = MarinConjecture81.numerator t r beta\n\nnoncomputable def MarinConjecture81.newtonPolytope {r : ℕ} (f : AddMonoidAlgebra ℂ (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  convexHull ℝ ((fun a : (Fin r → ℤ) => fun k => (a k : ℝ)) ''\n    (f.coeff.support : Set ((Fin r → ℤ))))\n\n/-- W(C_r) acts by all signed coordinate permutations. -/\ndef MarinConjecture81.signedOrbit {r : ℕ} (mu : (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  {x | ∃ (sigma : Equiv.Perm (Fin r)) (epsilon : Fin r → ℤ),\n    (∀ k : Fin r, epsilon k = 1 ∨ epsilon k = -1) ∧\n    ∀ k : Fin r, x k = (epsilon k : ℝ) * (mu (sigma k) : ℝ)}\n\ndef MarinConjecture81.orbitPolytope {r : ℕ} (mu : (Fin r → ℤ)) : Set (Fin r → ℝ) :=\n  convexHull ℝ (MarinConjecture81.signedOrbit mu)\n\ndef MarinConjecture81.Dominant {r : ℕ} (mu : (Fin r → ℤ)) : Prop :=\n  (∀ k : Fin r, 0 ≤ mu k) ∧ Antitone mu\n\n/-- Conjecture 8.1 in its explicitly stated equivalent Newton-polytope form. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (t r : ℕ), 1 ≤ t → 1 ≤ r →\n    ∀ beta : (Fin t ⊕ (Fin r ⊕ Fin r)) → ℤ, MarinConjecture81.NormalizedBeta t r beta →\n      (∃ f : AddMonoidAlgebra ℂ (Fin r → ℤ), MarinConjecture81.IsPhi t r beta f) ∧\n      (∀ f : AddMonoidAlgebra ℂ (Fin r → ℤ), MarinConjecture81.IsPhi t r beta f → f ≠ 0 →\n        ∃ mu : (Fin r → ℤ), MarinConjecture81.Dominant mu ∧\n          MarinConjecture81.newtonPolytope f = MarinConjecture81.orbitPolytope mu)\n",
+    "state": "preparing",
+    "target_digest": "6f35bf79466acd85b6c8b3a36ef48c45c4484cd371ca0174416578e1e70e64a1"
+  },
+  "target_id": "proposition"
+}

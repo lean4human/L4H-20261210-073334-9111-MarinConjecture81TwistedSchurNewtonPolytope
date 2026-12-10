@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower bounds retain t equal to one, r equal to one and both parities of t. The maximum source index is N minus one, so the trailing-zero condition reaches a genuine position.",
+      "clause": "parameters-and-normalization",
+      "conclusion": "This clause identifies the inputs of the universal assertion and its staircase denominator. Subtracting the staircase from the decreasing beta yields the partition indexing the Schur polynomial.",
+      "definitions": "The t left positions give consecutive root exponents. The two Fin r branches interleave at t plus 2k and t plus 2k plus one, giving N positions without gaps. The staircase is N minus one minus this zero-based index.",
+      "dependencies": "Finite natural indices, integer coordinates and the arithmetic definitions in Target encode the printed order from §1.1. No branching or torsion filter is needed to define these inputs.",
+      "hypotheses": "For each ordered pair of source positions, NormalizedBeta requires beta to strictly decrease and also requires the last value to be zero. Integral coordinates are enforced by the codomain.",
+      "nonvacuity": "Taking beta equal to the staircase gives a normalized input for every allowed t and r. At that input the specialization is the constant polynomial one.",
+      "quantifiers": "The target binds every natural t and r at least one and then every integer-valued beta on the N alphabet positions. The finite sum index is enumerated by sourceIndex.",
+      "scope_and_credit": "The rank, order, alphabet size and normalization are those of Carles Marín’s §1.1 on pp. 1–2 and are used without a finite range restriction in Conjecture 8.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t equal to one the root block is the single letter one. Reciprocal letters are formal monomials even at r equal to one, so numerical coincidences from a substitution are outside the construction.",
+      "clause": "alternant-and-laurent-quotient",
+      "conclusion": "Strict integral descent and final zero make beta minus delta a partition. The Schur alternant identity specializes to a Laurent polynomial, which satisfies the cross-multiplied determinant equation.",
+      "definitions": "The root entries are powers of the literal complex exponential at zero Laurent exponent. The free entries have exponent b or its negative in coordinate k. Rows index letters and columns index powers.",
+      "dependencies": "The nonzero Vandermonde and the bialternant identity justify quotient existence in the source. Matrix.det and the complex additive monoid algebra express these objects in the frozen target.",
+      "hypotheses": "With t positive the t roots are distinct. Formal independence gives pairwise distinct Laurent-ring alphabet entries, including a variable and its own inverse, so their Vandermonde product is nonzero.",
+      "nonvacuity": "The complex Laurent polynomial ring is an integral domain, so the specialized denominator makes the quotient unique. When beta equals delta, the numerator equals the denominator and f equals one.",
+      "quantifiers": "The alphabet and determinants apply at every allowed t, r and beta. The target requires a quotient to exist for each input and considers each quotient satisfying IsPhi.",
+      "scope_and_credit": "Equation (1) and the following sentence on p. 2 supply the specialization. The existence conjunct records its well-defined value before the single-orbit condition is applied.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial can still be the existing quotient, but it has no geometric obligation. A constant nonzero quotient has the singleton Newton polytope at the zero exponent.",
+      "clause": "newton-support",
+      "conclusion": "The left side of the requested equality is the real convex hull of all actual exponent vectors of the quotient. Its ambient type Fin r to the reals is real r-space.",
+      "definitions": "The coefficient support contains the integral exponent vectors whose complex coefficients are nonzero. Target casts each exponent coordinate into the reals before taking the hull.",
+      "dependencies": "The finite coefficient function of AddMonoidAlgebra and Mathlib convexHull express the Newton construction. Paper Figure 9 on p. 50 likewise uses the exponents that actually occur.",
+      "hypotheses": "The geometric implication requires that f is nonzero and satisfies IsPhi. This matches the nonzero specialization fixed by Conjecture 8.1.",
+      "nonvacuity": "The normalized staircase specializes to one, giving a nonempty support. The fixed refuting instance also has a nonzero quotient certified by its coefficient witness.",
+      "quantifiers": "The support and convex hull are taken for the particular Laurent quotient f of the current t, r and beta, varying over all admissible inputs.",
+      "scope_and_credit": "The frozen left-hand hull concerns the Schur quotient in Marín’s Conjecture 8.1. The numerator and Vandermonde hulls have their own discussion in §7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and repeated coordinates are allowed by Antitone and nonnegativity. In rank one the orbit is formed by the two sign choices and they coincide at zero.",
+      "clause": "signed-orbit-and-chamber",
+      "conclusion": "All images of the same generator under the type-C Weyl group enter the hull. The frozen conjecture asks that this one hull agree with the entire Newton polytope.",
+      "definitions": "SignedOrbit uses all permutations of Fin r and coordinate signs equal to plus or minus one. Dominant requires nonnegative coordinates in weakly decreasing order, and orbitPolytope takes the real convex hull.",
+      "dependencies": "Equiv.Perm and the sign function provide the full W(C_r) action on exponents for both parities. The real convexHull construction matches the orbit hull notation in §8.",
+      "hypotheses": "The dominant chamber condition belongs to the existential witness. For each signed-permutation orbit taking absolute values and sorting obtains a representative in this chamber.",
+      "nonvacuity": "The zero vector gives the singleton orbit hull for the constant specialization one. An integral generator is consistent with the integral exponents used for the Newton hull.",
+      "quantifiers": "For every admissible nonzero quotient the target asks for one integral generator. Its orbit ranges over every index permutation and every independent choice of signs.",
+      "scope_and_credit": "Carles Marín specifies W(C_r)-dominant support for both parity branches on p. 49. The target uses its geometric orbit hull formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no size, rank or parity cutoff beyond positivity. When the specialization vanishes, the existence conjunct still requires its well-defined zero quotient.",
+      "clause": "universal-single-orbit-assertion",
+      "conclusion": "The target asserts the universal equality of the two real convex hulls. Its negation is witnessed by an admissible nonzero quotient whose hull admits no such generator.",
+      "definitions": "The geometric condition refers to the quotient of the two alternants for the same input. The source states its equivalence with uniqueness of the maximal folded-support weight for Weyl majorization.",
+      "dependencies": "The alternate formulation is stated in §8 on p. 49. The p. 50 discussion specifies orbit-hull inclusion in the order definition and distinguishes it from parity-sensitive root order.",
+      "hypotheses": "Positivity and normalization govern both conjuncts. Existence handles even vanishing specializations, while the orbit equality follows only under the nonzero-quotient hypothesis.",
+      "nonvacuity": "The cited Lean result uses t equal to three, r equal to two and beta equal to (10,9,5,4,2,1,0). It applies the geometric conjunct to a certified nonzero quotient.",
+      "quantifiers": "The outer binders cover all positive t and r and all normalized beta. After quotient existence, every f with IsPhi and f nonzero must admit a dominant integral mu.",
+      "scope_and_credit": "The source status table lists Conjecture 8.1 as open in v2. TrureTuring supplies the later refutation, and Conjecture 8.2 asks a separate question about an extremal class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parity conventions use the same dominant chamber, including its walls. The paper discusses the root-lattice parity distinction separately on p. 50.",
+      "clause": "weyl-majorization",
+      "conclusion": "The frozen conclusion is the one-orbit equality. The explanatory order in the README uses the same orbit hull operation as the Lean target.",
+      "definitions": "The order convention places nu below nu-prime exactly when nu belongs to the convex hull of the W(C_r) orbit of nu-prime. The prime belongs to the generating weight.",
+      "dependencies": "Section 8 on pp. 49–50 gives the order, the parity conventions and the equivalence. Lean uses real convexHull of the signed orbit and keeps the coefficients in the Laurent polynomial ring.",
+      "hypotheses": "The coefficient-support formulation uses the even expansion in (12) or the odd expansion in (15) with chiralities folded. The target invokes the equivalent hull formulation stated in the same conjecture.",
+      "nonvacuity": "For the constant specialization one the only supporting weight is zero. The cited counterexample shows a nonzero instance at which the claimed geometric property can fail.",
+      "quantifiers": "The paper compares two dominant weights in the common type-C chamber. Its geometric formulation searches for a single dominant generator for each nonzero quotient.",
+      "scope_and_credit": "This explanatory clause anchors the precise order used by Marín. The formal negation settles only the universal assertion of Conjecture 8.1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd237eff8087e24bf471d79948ccd3cdafba42b88b47c31a6e0bc0ef789c4bc1",
+  "repository": "lean4human/L4H-20261210-073334-9111-MarinConjecture81TwistedSchurNewtonPolytope",
+  "reviewer_operation": "site-review-fwrMkedYd_oSRvWbBAtcf2wkCeXbySQVRN8PfPU7ou4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses cover the complete single-orbit assertion and its required data. They account for the source parameter range, normalized exponent data, specialized alternant and quotient existence, the nonzero hypothesis, the exponent support and both hulls, and the exact Weyl majorization convention used in the equivalent folded-support formulation. The positivity and normalization binders are outside both Lean conjuncts. The first gives the well-defined quotient, and the second is the full universal geometric assertion from the paper.",
+  "source_digest": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a",
+  "target_id": "proposition"
+}
