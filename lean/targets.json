@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073334-9111-MarinConjecture81TwistedSchurNewtonPolytope",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $t,r\\ge 1$, put $N=t+2r$ and $\\zeta=\\exp(2\\pi i/t)$. Take any strictly decreasing integer vector $\\beta=(\\beta_1,\\ldots,\\beta_N)$ with $\\beta_N=0$, and put $\\delta=(N-1,\\ldots,0)$. For independent Laurent variables $z_1,\\ldots,z_r$, set\n$$\nx=(1,\\zeta,\\ldots,\\zeta^{t-1},z_1,z_1^{-1},\\ldots,z_r,z_r^{-1}),\\qquad\n\\Phi_{t,r}(\\beta)=\n\\frac{\\det(x_i^{\\beta_j})_{i,j=1}^N}{\\det(x_i^{\\delta_j})_{i,j=1}^N}.\n$$\nThe denominator is nonzero in the Laurent polynomial ring over $\\mathbb{C}$, and the quotient belongs to that ring. It is the Schur polynomial $s_{\\beta-\\delta}$ evaluated at $x$.\n\nFor nonzero $\\Phi_{t,r}(\\beta)$, let $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ be the convex hull in $\\mathbb{R}^r$ of the integer exponent vectors of its Laurent monomials with nonzero coefficient. Let $W(C_r)$ act by all coordinate permutations and independent coordinate sign changes. The conjecture asserts that whenever $\\Phi_{t,r}(\\beta)\\ne 0$, there exists $\\mu\\in\\mathbb{Z}^r$ with $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$ such that\n$$\n\\operatorname{Newt}(\\Phi_{t,r}(\\beta))=\\operatorname{conv}\\bigl(W(C_r)\\mu\\bigr).\n$$\nThis is the paper’s Newton-polytope formulation of the unique maximal weight in the folded coefficient support for Weyl majorization, where $\\nu\\preceq\\nu'$ means $\\nu\\in\\operatorname{conv}(W(C_r)\\nu')$.",
+          "title": "Marín’s Conjecture 8.1 on single-orbit Newton polytopes of twisted Schur polynomials",
+          "value": "A single orbit polytope would make the entire Newton polytope recoverable from one dominant exponent. This is the geometric hypothesis behind the dominant-vertex subtraction in equation (26) of the paper."
+        },
+        "zh": {
+          "statement": "对任意正整数 $t,r$，令 $N=t+2r$ 和 $\\zeta=\\exp(2\\pi i/t)$。任取严格递减的整数向量 $\\beta=(\\beta_1,\\ldots,\\beta_N)$，满足 $\\beta_N=0$，并令 $\\delta=(N-1,\\ldots,0)$。对独立的 Laurent 变量 $z_1,\\ldots,z_r$，置\n$$\nx=(1,\\zeta,\\ldots,\\zeta^{t-1},z_1,z_1^{-1},\\ldots,z_r,z_r^{-1}),\\qquad\n\\Phi_{t,r}(\\beta)=\n\\frac{\\det(x_i^{\\beta_j})_{i,j=1}^N}{\\det(x_i^{\\delta_j})_{i,j=1}^N}.\n$$\n分母在复系数 Laurent 多项式环中非零，商属于该环，等于舒尔多项式 $s_{\\beta-\\delta}$ 在 $x$ 处的特化。\n\n当 $\\Phi_{t,r}(\\beta)$ 非零时，其牛顿多面体 $\\operatorname{Newt}(\\Phi_{t,r}(\\beta))$ 是系数非零的 Laurent 单项式的整数指数向量在 $\\mathbb{R}^r$ 中的凸包。令 $W(C_r)$ 通过任意坐标置换及各坐标独立变号作用。猜想断言，只要 $\\Phi_{t,r}(\\beta)\\ne 0$，就存在 $\\mu\\in\\mathbb{Z}^r$，满足 $\\mu_1\\ge\\cdots\\ge\\mu_r\\ge 0$，使得\n$$\n\\operatorname{Newt}(\\Phi_{t,r}(\\beta))=\\operatorname{conv}\\bigl(W(C_r)\\mu\\bigr).\n$$\n这是论文所给的牛顿多面体表述。原文的等价说法是，按 Weyl 优序，折叠后的系数支撑有唯一极大权重，其中 $\\nu\\preceq\\nu'$ 意味着 $\\nu\\in\\operatorname{conv}(W(C_r)\\nu')$。",
+          "title": "马林猜想 8.1：扭曲舒尔多项式的牛顿多面体是单轨道多面体",
+          "value": "若牛顿多面体是单轨道多面体，就可从一个占优指数向量恢复整个多面体。这是论文式 (26) 中占优顶点相减的几何前提。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Carles Marín"
+        ],
+        "locator": "§1.1, pp. 1–2, equation (1) defines the specialization. §8, p. 49, Conjecture 8.1, “a single orbit polytope.”",
+        "path": "README.md",
+        "prior_credit": "Carles Marín posed Conjecture 8.1. The TrureTuring team refuted its universal Newton-polytope assertion in D5.S3.Geometry.NewtonPolytopes.TwistedSchurSingleOrbitRefutation.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The fixed declaration uses the nonzero Laurent quotient at $(t,r)=(3,2)$ and $\\beta=(10,9,5,4,2,1,0)$.",
+        "revision": "c5132f7723384c9478abfa40f7236958d14c1ba8",
+        "sha256": "2b3618c6bd9788ae0dd4dab6489e2541783cf4c44bc7ea0df13a9076275aad6a"
+      },
+      "state": "preparing",
+      "target_digest": "6f35bf79466acd85b6c8b3a36ef48c45c4484cd371ca0174416578e1e70e64a1"
+    }
+  }
 }
